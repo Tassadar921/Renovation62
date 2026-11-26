@@ -25,12 +25,12 @@ const props = defineProps<{
 }>();
 
 const pageConfigs = {
-    home: { label: 'admin.layout.menu.landing', eyebrow: 'homePage.eyebrow', route: 'home', hasImage: true, hasBody: false },
-    services: { label: 'admin.layout.menu.services', eyebrow: 'pages.services.label', route: 'services', hasImage: false, hasBody: false },
-    'rental-permit': { label: 'admin.layout.menu.rentalPermit', eyebrow: 'pages.rentalPermit.title', route: 'rental.permit', hasImage: false, hasBody: false },
-    'service-area': { label: 'admin.layout.menu.serviceArea', eyebrow: 'pages.serviceArea.title', route: 'service.area', hasImage: false, hasBody: false },
-    contact: { label: 'admin.layout.menu.contact', eyebrow: 'pages.contact.title', route: 'contact', hasImage: false, hasBody: false },
-    about: { label: 'admin.layout.menu.about', eyebrow: 'pages.about.title', route: 'about', hasImage: false, hasBody: true },
+    home: { label: 'admin.layout.menu.landing', eyebrow: 'homePage.eyebrow', route: 'home', hasBody: false },
+    services: { label: 'admin.layout.menu.services', eyebrow: 'pages.services.label', route: 'services', hasBody: false },
+    'rental-permit': { label: 'admin.layout.menu.rentalPermit', eyebrow: 'pages.rentalPermit.title', route: 'rental.permit', hasBody: false },
+    'service-area': { label: 'admin.layout.menu.serviceArea', eyebrow: 'pages.serviceArea.title', route: 'service.area', hasBody: false },
+    contact: { label: 'admin.layout.menu.contact', eyebrow: 'pages.contact.title', route: 'contact', hasBody: false },
+    about: { label: 'admin.layout.menu.about', eyebrow: 'pages.about.title', route: 'about', hasBody: true },
 } as const;
 
 const config = pageConfigs[props.content.slug as keyof typeof pageConfigs];
@@ -128,7 +128,7 @@ function submit() {
             </div>
         </div>
 
-        <div v-if="config.hasImage" class="rounded-md border p-5 space-y-3">
+        <div class="rounded-md border p-5 space-y-3">
             <Label for="image">{{ t('admin.pages.edit.fields.image') }}</Label>
             <div class="flex flex-col sm:flex-row gap-4 items-start">
                 <div class="w-40 aspect-4/5 shrink-0 overflow-hidden rounded-md border bg-muted flex items-center justify-center">

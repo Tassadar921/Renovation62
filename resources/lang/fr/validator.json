@@ -19,7 +19,9 @@
             "projectType.uuid": "Sélectionnez un type de projet",
             "projectType.required": "Sélectionnez un type de projet",
             "facebook.url": "Lien invalide : il doit commencer par https://",
-            "facebook.regex": "Le lien doit pointer vers une page Facebook (https://www.facebook.com/...)"
+            "facebook.regex": "Le lien doit pointer vers une page Facebook (https://www.facebook.com/...)",
+            "google.url": "Lien invalide : il doit commencer par https://",
+            "google.regex": "Le lien doit pointer vers une fiche Google (https://g.page/..., https://maps.app.goo.gl/... ou Google Maps)"
         }
     }
 }

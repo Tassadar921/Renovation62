@@ -3,7 +3,7 @@ import { computed } from 'vue';
 import { Head, useForm, usePage } from '@inertiajs/vue3';
 import { useI18n } from 'vue-i18n';
 import { Link } from '@adonisjs/inertia/vue';
-import PageHeader from '~/components/page-header.vue';
+import PageHero from '~/components/page-hero.vue';
 import { Input } from '~/components/ui/input';
 import { Label } from '~/components/ui/label';
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '~/components/ui/select';
@@ -17,7 +17,7 @@ const { t } = useI18n();
 const page = usePage<Data.SharedProps>();
 
 defineProps<{
-    content: { title: string; description: string };
+    content: { title: string; description: string; image: string | null };
     projectTypes: { id: string; label: string }[];
 }>();
 
@@ -48,12 +48,16 @@ const isValid = computed(() => {
         <meta head-key="description" name="description" :content="content.title" />
     </Head>
 
-    <section class="px-4 sm:px-6 min-[1080px]:px-12 pt-36 pb-20 lg:pt-40 lg:pb-24">
-        <div class="w-full max-w-7xl mx-auto">
-            <PageHeader :label="t('pages.contact.title')" :title="content.title" :description="content.description" />
+    <PageHero :label="t('pages.contact.title')" :title="content.title" :description="content.description" :image="content.image" />
 
-            <div class="mt-16 lg:mt-20 grid gap-10 lg:grid-cols-3 lg:gap-16">
-                <form class="lg:col-span-2 rounded-2xl border bg-card px-6 py-10 sm:px-10 sm:py-12 lg:px-12 lg:py-14 shadow-xs" novalidate @submit.prevent="submit">
+    <section class="px-4 sm:px-6 min-[1080px]:px-12 py-20 lg:py-24 bg-muted/50 border-y">
+        <div class="w-full max-w-7xl mx-auto">
+            <div class="grid gap-10 lg:grid-cols-3 lg:gap-16">
+                <form
+                    class="lg:col-span-2 rounded-2xl border border-t-4 border-t-secondary bg-card px-6 py-10 sm:px-10 sm:py-12 lg:px-12 lg:py-14 shadow-xl shadow-primary/10"
+                    novalidate
+                    @submit.prevent="submit"
+                >
                     <div class="grid gap-x-10 gap-y-12 sm:grid-cols-2">
                         <Input id="name" v-model="form.name" name="name" type="text" :label="t('pages.contact.form.name')" :max="100" :error="form.errors.name" autocomplete="name" required />
                         <Input
@@ -127,24 +131,25 @@ const isValid = computed(() => {
                     </div>
                 </form>
 
-                <aside class="self-start rounded-2xl border bg-card px-6 py-10 sm:px-8 sm:py-12 shadow-xs space-y-8">
+                <aside class="relative isolate overflow-hidden self-start rounded-2xl bg-brand text-white px-6 py-10 sm:px-8 sm:py-12 shadow-xl shadow-primary/20 space-y-8">
+                    <div class="pointer-events-none absolute -top-16 -right-16 -z-10 size-48 rounded-full bg-secondary/40 blur-3xl" aria-hidden="true"></div>
                     <div class="space-y-3">
-                        <h2 class="text-xl font-semibold leading-snug text-primary">{{ t('pages.contact.details.title') }}</h2>
-                        <p class="font-medium text-muted-foreground">{{ t('pages.contact.details.description') }}</p>
+                        <h2 class="text-xl font-semibold leading-snug">{{ t('pages.contact.details.title') }}</h2>
+                        <p class="font-medium text-white/80">{{ t('pages.contact.details.description') }}</p>
                     </div>
                     <ul class="space-y-6 list-none">
                         <li v-if="page.props.settings.phone">
                             <a
                                 :href="phoneHref(page.props.settings.phone)"
                                 :aria-label="t('homePage.call', { phone: formatPhone(page.props.settings.phone) })"
-                                class="inline-flex items-center gap-3 text-lg font-semibold text-foreground hover:text-primary transition-colors"
+                                class="inline-flex items-center gap-3 text-lg font-semibold text-white hover:text-secondary transition-colors"
                             >
                                 <Phone class="size-5 text-secondary" aria-hidden="true" />
                                 {{ formatPhone(page.props.settings.phone) }}
                             </a>
                         </li>
                         <li v-if="page.props.settings.email">
-                            <a :href="`mailto:${page.props.settings.email}`" class="inline-flex items-center gap-3 font-semibold text-foreground hover:text-primary transition-colors break-all">
+                            <a :href="`mailto:${page.props.settings.email}`" class="inline-flex items-center gap-3 font-semibold text-white hover:text-secondary transition-colors break-all">
                                 <Mail class="size-5 shrink-0 text-secondary" aria-hidden="true" />
                                 {{ page.props.settings.email }}
                             </a>

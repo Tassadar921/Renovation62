@@ -1,7 +1,8 @@
 <script setup lang="ts">
 import { Head } from '@inertiajs/vue3';
 import { useI18n } from 'vue-i18n';
-import PageHeader from '~/components/page-header.vue';
+import PageHero from '~/components/page-hero.vue';
+import CtaBand from '~/components/cta-band.vue';
 import ContactActions from '~/components/contact-actions.vue';
 import { serviceIcon } from '~/lib/service-icons';
 import { CircleCheck, Recycle } from '@lucide/vue';
@@ -11,7 +12,7 @@ const { t } = useI18n();
 const accessibilityExamples = ['shower', 'grabBars', 'passages', 'nonSlip', 'toilets'] as const;
 
 defineProps<{
-    content: { title: string; description: string };
+    content: { title: string; description: string; image: string | null };
     services: { id: string; title: string; icon: string; description: string; features: string[] }[];
 }>();
 </script>
@@ -21,14 +22,19 @@ defineProps<{
         <meta head-key="description" name="description" :content="content.title" />
     </Head>
 
-    <section class="px-4 sm:px-6 min-[1080px]:px-12 pt-36 pb-20 lg:pt-40 lg:pb-24">
-        <div class="w-full max-w-7xl mx-auto">
-            <PageHeader :label="t('pages.services.label')" :title="content.title" :description="content.description" />
+    <PageHero :label="t('pages.services.label')" :title="content.title" :description="content.description" :image="content.image" />
 
-            <ul class="mt-12 lg:mt-16 grid gap-6 lg:gap-8 md:grid-cols-2 list-none">
+    <section class="px-4 sm:px-6 min-[1080px]:px-12 py-20 lg:py-24 bg-muted/50 border-y">
+        <div class="w-full max-w-7xl mx-auto">
+            <ul class="grid gap-6 lg:gap-8 md:grid-cols-2 list-none">
                 <li v-for="service in services" :key="service.id">
-                    <article class="h-full rounded-2xl border bg-card p-6 sm:p-8 shadow-xs space-y-5">
-                        <span class="flex size-12 items-center justify-center rounded-full bg-secondary/15 text-secondary">
+                    <article
+                        class="group relative overflow-hidden h-full rounded-2xl border bg-card p-6 sm:p-8 shadow-sm space-y-5 transition-all duration-300 hover:-translate-y-1 hover:shadow-xl hover:shadow-primary/10 hover:border-primary/30"
+                    >
+                        <span class="absolute inset-x-0 top-0 h-1 origin-left scale-x-0 bg-brand-warm transition-transform duration-300 group-hover:scale-x-100" aria-hidden="true"></span>
+                        <span
+                            class="flex size-14 items-center justify-center rounded-xl bg-brand-warm text-white shadow-md shadow-secondary/30 transition-transform duration-300 group-hover:scale-110 group-hover:-rotate-3"
+                        >
                             <component :is="serviceIcon(service.icon)" class="size-6" aria-hidden="true" />
                         </span>
                         <h2 class="text-2xl font-semibold leading-snug text-primary">{{ service.title }}</h2>
@@ -44,7 +50,7 @@ defineProps<{
             </ul>
 
             <aside class="mt-6 lg:mt-8 flex items-center gap-4 rounded-xl border border-l-4 border-l-secondary bg-card px-6 py-5 shadow-xs">
-                <span class="flex size-11 shrink-0 items-center justify-center rounded-full bg-secondary/15 text-secondary">
+                <span class="flex size-11 shrink-0 items-center justify-center rounded-xl bg-brand-warm text-white shadow-md shadow-secondary/30">
                     <Recycle class="size-5" aria-hidden="true" />
                 </span>
                 <p class="leading-snug">
@@ -55,7 +61,7 @@ defineProps<{
         </div>
     </section>
 
-    <section class="px-4 sm:px-6 min-[1080px]:px-12 py-20 lg:py-24 bg-muted/50 border-y">
+    <section class="px-4 sm:px-6 min-[1080px]:px-12 py-20 lg:py-24">
         <div class="w-full max-w-7xl mx-auto grid gap-10 lg:grid-cols-2 lg:gap-16 items-center">
             <div class="space-y-4">
                 <h2 class="font-serif text-3xl sm:text-4xl font-semibold leading-tight text-primary text-balance">{{ t('pages.services.accessibility.title') }}</h2>
@@ -74,11 +80,7 @@ defineProps<{
         </div>
     </section>
 
-    <section class="px-4 sm:px-6 min-[1080px]:px-12 py-20 lg:py-24">
-        <div class="w-full max-w-3xl mx-auto text-center space-y-4">
-            <h2 class="font-serif text-3xl sm:text-4xl font-semibold leading-tight text-primary text-balance">{{ t('pages.services.cta.title') }}</h2>
-            <p class="text-lg font-medium text-muted-foreground text-balance">{{ t('pages.services.cta.description') }}</p>
-            <ContactActions class="pt-4" :label="t('pages.services.cta.button')" />
-        </div>
-    </section>
+    <CtaBand :title="t('pages.services.cta.title')" :description="t('pages.services.cta.description')">
+        <ContactActions :label="t('pages.services.cta.button')" />
+    </CtaBand>
 </template>

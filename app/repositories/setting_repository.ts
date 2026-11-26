@@ -4,7 +4,7 @@ import Setting from '#models/setting';
 
 export const SETTINGS_CACHE_KEY = 'settings:all';
 
-export type SiteSettings = { phone: string | null; email: string | null; facebook: string | null };
+export type SiteSettings = { phone: string | null; email: string | null; facebook: string | null; google: string | null };
 
 export default class SettingRepository extends BaseRepository<typeof Setting> {
     constructor() {
@@ -18,7 +18,7 @@ export default class SettingRepository extends BaseRepository<typeof Setting> {
             factory: async () => {
                 const rows = await Setting.all();
                 const values = Object.fromEntries(rows.map((row) => [row.key, row.value]));
-                return { phone: values.phone ?? null, email: values.email ?? null, facebook: values.facebook ?? null };
+                return { phone: values.phone ?? null, email: values.email ?? null, facebook: values.facebook ?? null, google: values.google ?? null };
             },
         });
     }

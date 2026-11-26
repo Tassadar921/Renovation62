@@ -16,13 +16,7 @@ export const defaultServices = [
         icon: ServiceIconEnum.ZAP,
         summary: 'Mise aux normes, tableaux, branchements et sécurité',
         description: 'Mise en sécurité et remise aux normes des installations électriques.',
-        features: [
-            'Remplacement ou création de tableaux électriques',
-            'Mise aux normes NF C 15-100',
-            'Ajout ou déplacement de prises et interrupteurs',
-            'Branchements et raccordements',
-            'Permis de louer de votre ville',
-        ],
+        features: ['Remplacement ou création de tableaux électriques', 'Mise aux normes NF C 15-100', 'Ajout ou déplacement de prises et interrupteurs', 'Branchements et raccordements'],
     },
     {
         title: 'Peinture intérieure',
@@ -41,8 +35,21 @@ export const defaultServices = [
     {
         title: 'Revêtements de sol',
         icon: ServiceIconEnum.LAYOUT_GRID,
-        summary: 'Linoléum, balatum, parquet flottant : pose professionnelle',
+        summary: 'Lino, carrelage, parquet flottant : pose professionnelle',
         description: "Pose propre adaptée à l'usage de chaque pièce.",
-        features: ['Dépose et préparation du support', 'Pose de linoléum et de balatum, avec sous-couches', 'Parquet flottant', 'Plinthes et finitions', 'Ragréage sur carrelage existant'],
+        features: ['Dépose et préparation du support', 'Pose de lino, avec sous-couches', 'Pose de carrelage', 'Parquet flottant', 'Plinthes et finitions', 'Ragréage sur carrelage existant'],
+    },
+    {
+        title: 'Plomberie',
+        icon: ServiceIconEnum.DROPLETS,
+        summary: 'Création de circuits, pose de sanitaires, robinetterie et chauffe-eau',
+        description: "Installation et rénovation de vos réseaux d'eau et équipements sanitaires.",
+        features: [
+            "Création et modification de circuits d'alimentation et d'évacuation",
+            'Pose de sanitaires : WC, lavabo, évier, douche, baignoire',
+            "Remplacement de la robinetterie et des mécanismes de chasse d'eau",
+            'Installation et remplacement de chauffe-eau',
+            'Recherche et réparation de fuites',
+        ],
     },
 ];

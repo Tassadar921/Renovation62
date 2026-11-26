@@ -58,7 +58,6 @@ onUnmounted(removeSuccessListener);
 
 <template>
     <Head>
-        <link rel="icon" type="image/svg+xml" href="/icons/favicon.svg" />
         <link rel="icon" type="image/x-icon" href="/icons/favicon.ico" />
         <link rel="icon" type="image/png" sizes="96x96" href="/icons/favicon-96x96.png" />
         <link rel="apple-touch-icon" sizes="180x180" href="/icons/apple-touch-icon.png" />
@@ -69,7 +68,7 @@ onUnmounted(removeSuccessListener);
         <nav :aria-label="$t('layout.nav.label')" class="fixed top-0 left-0 right-0 z-50 border-b bg-background/80 backdrop-blur-md">
             <div class="grid grid-cols-[1fr_auto_1fr] items-center gap-6 px-4 sm:px-6 min-[1080px]:px-12 h-18">
                 <Link route="home" :aria-label="$t('layout.nav.home')" class="shrink-0 justify-self-start">
-                    <img :src="'/logo.svg'" alt="Solutions de Travaux et de Bricolage" class="size-12" fetchpriority="high" />
+                    <img :src="'/logo.svg'" alt="Solutions de Travaux et de Bricolage" class="size-12 rounded-full" fetchpriority="high" />
                 </Link>
 
                 <ul class="hidden lg:flex items-center gap-1 list-none">
@@ -120,23 +119,40 @@ onUnmounted(removeSuccessListener);
             <div class="max-w-7xl mx-auto px-4 sm:px-6 min-[1080px]:px-12 py-12 grid gap-10 md:grid-cols-3 text-center md:text-left">
                 <div class="space-y-4">
                     <Link route="home" :aria-label="t('layout.nav.home')" class="inline-block">
-                        <img :src="'/logo.svg'" alt="" class="size-14" loading="lazy" />
+                        <img :src="'/logo.svg'" alt="" class="size-14 rounded-full" loading="lazy" />
                     </Link>
                     <p class="text-sm font-medium text-muted-foreground max-w-xs mx-auto md:mx-0">{{ t('layout.footer.tagline') }}</p>
-                    <a
-                        v-if="page.props.settings.facebook"
-                        :href="page.props.settings.facebook"
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        class="inline-flex items-center gap-2 text-sm font-semibold text-foreground hover:text-primary transition-colors"
-                    >
-                        <svg class="size-5 text-primary" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
-                            <path
-                                d="M24 12.07C24 5.41 18.63 0 12 0S0 5.4 0 12.07C0 18.1 4.39 23.1 10.13 24v-8.44H7.08v-3.49h3.04V9.41c0-3.02 1.8-4.7 4.54-4.7 1.31 0 2.68.24 2.68.24v2.97h-1.5c-1.5 0-1.96.93-1.96 1.89v2.26h3.32l-.53 3.5h-2.8V24C19.62 23.1 24 18.1 24 12.07"
-                            />
-                        </svg>
-                        {{ t('layout.footer.facebook') }}
-                    </a>
+                    <div v-if="page.props.settings.facebook || page.props.settings.google" class="flex flex-col items-center md:items-start gap-2.5">
+                        <a
+                            v-if="page.props.settings.facebook"
+                            :href="page.props.settings.facebook"
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            class="inline-flex items-center gap-2 text-sm font-semibold text-foreground hover:text-primary transition-colors"
+                        >
+                            <svg class="size-5 text-primary" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                                <path
+                                    d="M24 12.07C24 5.41 18.63 0 12 0S0 5.4 0 12.07C0 18.1 4.39 23.1 10.13 24v-8.44H7.08v-3.49h3.04V9.41c0-3.02 1.8-4.7 4.54-4.7 1.31 0 2.68.24 2.68.24v2.97h-1.5c-1.5 0-1.96.93-1.96 1.89v2.26h3.32l-.53 3.5h-2.8V24C19.62 23.1 24 18.1 24 12.07"
+                                />
+                            </svg>
+                            {{ t('layout.footer.facebook') }}
+                        </a>
+                        <a
+                            v-if="page.props.settings.google"
+                            :href="page.props.settings.google"
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            class="inline-flex items-center gap-2 text-sm font-semibold text-foreground hover:text-primary transition-colors"
+                        >
+                            <svg class="size-5" viewBox="0 0 24 24" aria-hidden="true">
+                                <path fill="#4285F4" d="M23.52 12.27c0-.85-.08-1.67-.22-2.45H12v4.64h6.46a5.52 5.52 0 0 1-2.4 3.62v3h3.88c2.27-2.09 3.58-5.17 3.58-8.81Z" />
+                                <path fill="#34A853" d="M12 24c3.24 0 5.96-1.07 7.94-2.9l-3.88-3.02c-1.07.72-2.45 1.15-4.06 1.15-3.13 0-5.78-2.11-6.72-4.95H1.27v3.11A12 12 0 0 0 12 24Z" />
+                                <path fill="#FBBC05" d="M5.28 14.28a7.2 7.2 0 0 1 0-4.56V6.61H1.27a12 12 0 0 0 0 10.78l4.01-3.11Z" />
+                                <path fill="#EA4335" d="M12 4.77c1.76 0 3.35.61 4.6 1.8l3.44-3.44A11.53 11.53 0 0 0 12 0 12 12 0 0 0 1.27 6.61l4.01 3.11C6.22 6.88 8.87 4.77 12 4.77Z" />
+                            </svg>
+                            {{ t('layout.footer.google') }}
+                        </a>
+                    </div>
                     <p class="hidden md:block text-xs text-muted-foreground">© {{ year }} {{ t('layout.footer.copyright') }}</p>
                 </div>
 

@@ -11,10 +11,10 @@ export default class SettingsController {
     }
 
     public async update({ request, response, session, i18n }: HttpContext) {
-        const { phone, email, facebook } = await request.validateUsing(updateSettingsValidator);
+        const { phone, email, facebook, google } = await request.validateUsing(updateSettingsValidator);
 
         try {
-            await this.settingRepository.update({ phone: phone || null, email: email || null, facebook: facebook || null });
+            await this.settingRepository.update({ phone: phone || null, email: email || null, facebook: facebook || null, google: google || null });
             session.flash('success', i18n.t('messages.admin.settings.update.success'));
         } catch (e) {
             logger.error({ err: e }, 'settings.update failed');

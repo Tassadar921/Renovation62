@@ -37,7 +37,7 @@ export default class extends BaseSeeder {
             {
                 slug: 'service-area',
                 title: 'Un large périmètre dans le Pas-de-Calais',
-                description: 'Basés à Samer, nous nous déplaçons dans le triangle Calais / Berck / Saint-Omer, soit 40 km autour de Boulogne-sur-Mer.',
+                description: 'Basés à Samer, nous nous déplaçons dans la zone Calais / Berck / Saint-Omer, soit 40 km autour de Boulogne-sur-Mer.',
             },
         ]);
 

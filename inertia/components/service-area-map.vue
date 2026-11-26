@@ -3,7 +3,7 @@ import { onBeforeUnmount, onMounted, ref, watch } from 'vue';
 import { useI18n } from 'vue-i18n';
 import type { CircleMarker, LatLngBounds, Map as LeafletMap } from 'leaflet';
 import type { Municipality } from '~/components/service-area-checker.vue';
-import { BERCK, CALAIS, SAINT_OMER, SAMER, SERVICE_AREA } from '~/lib/service-area';
+import { BERCK, BOULOGNE_SUR_MER, CALAIS, SAINT_OMER, SAMER, SERVICE_AREA } from '~/lib/service-area';
 import 'leaflet/dist/leaflet.css';
 
 const { t } = useI18n();
@@ -68,6 +68,7 @@ onMounted(async () => {
         [CALAIS, 'Calais'],
         [SAINT_OMER, 'Saint-Omer'],
         [BERCK, 'Berck'],
+        [BOULOGNE_SUR_MER, 'Boulogne-sur-Mer'],
     ] as const) {
         L.circleMarker(position, { radius: 5, color: ORANGE, weight: 2, fillColor: '#ffffff', fillOpacity: 1 })
             .bindTooltip(label, { permanent: true, direction: 'top', offset: [0, -6] })

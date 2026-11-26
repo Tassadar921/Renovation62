@@ -7,6 +7,7 @@ import type ContactRequest from '#models/contact_request';
 import { DateTime } from 'luxon';
 import SettingRepository from '#repositories/setting_repository';
 import ContactRequestRepository from '#repositories/contact_request_repository';
+import { SITE_NAME, emailLayoutProps } from '#helpers/mail';
 
 const settingRepository = new SettingRepository();
 const contactRequestRepository = new ContactRequestRepository();
@@ -31,21 +32,25 @@ export default class ContactRequestService {
             await mail.send((message) => {
                 message
                     .to(to)
-                    .from(env.get('NOREPLY_SENDER_EMAIL'), 'Solutions de Travaux et de Bricolage')
+                    .from(env.get('NOREPLY_SENDER_EMAIL'), SITE_NAME)
                     .replyTo(contactRequest.email, contactRequest.name)
                     .subject(i18n.t('messages.mail.contactRequest.subject', { name: contactRequest.name }))
                     .htmlView('emails/contact_request', {
+                        ...emailLayoutProps(),
+                        label: i18n.t('messages.mail.contactRequest.label'),
+                        title: i18n.t('messages.mail.contactRequest.title', { name: contactRequest.name }),
                         intro: i18n.t('messages.mail.contactRequest.intro'),
                         rows: [
                             { label: i18n.t('messages.mail.contactRequest.name'), value: contactRequest.name },
-                            { label: i18n.t('messages.mail.contactRequest.phone'), value: contactRequest.phone },
-                            { label: i18n.t('messages.mail.contactRequest.email'), value: contactRequest.email },
+                            { label: i18n.t('messages.mail.contactRequest.phone'), value: contactRequest.phone, href: `tel:${contactRequest.phone.replace(/[^0-9+]/g, '')}` },
+                            { label: i18n.t('messages.mail.contactRequest.email'), value: contactRequest.email, href: `mailto:${contactRequest.email}` },
                             { label: i18n.t('messages.mail.contactRequest.postalCode'), value: contactRequest.postalCode },
                             { label: i18n.t('messages.mail.contactRequest.projectType'), value: contactRequest.projectTypeLabel },
                         ],
                         ctaLabel: i18n.t('messages.mail.contactRequest.cta'),
                         adminUrl: `${env.get('APP_URL')}${router.makeUrl('admin.contactRequests.index')}`,
-                        footer: i18n.t('messages.mail.contactRequest.footer'),
+                        replyHint: i18n.t('messages.mail.contactRequest.replyHint'),
+                        footer: i18n.t('messages.mail.footer'),
                     });
             });
         } catch (e) {

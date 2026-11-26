@@ -26,6 +26,7 @@
             "legal": "Mentions légales",
             "tagline": "Artisan de proximité spécialisé en rénovation intérieure et mise aux normes des logements locatifs",
             "facebook": "Suivez-nous sur Facebook",
+            "google": "Retrouvez-nous sur Google",
             "copyright": "Solutions de Bricolage",
             "navigation": "Navigation",
             "contact": "Contact",
@@ -143,6 +144,9 @@
                 "facebook": "Page Facebook",
                 "facebookPlaceholder": "https://www.facebook.com/votre-page",
                 "facebookHint": "Lien complet vers la page Facebook de l'entreprise (https://www.facebook.com/…). Laisser vide pour le masquer.",
+                "google": "Fiche d'établissement Google",
+                "googlePlaceholder": "https://g.page/votre-entreprise",
+                "googleHint": "Lien de partage de la fiche Google de l'entreprise (bouton « Partager » sur Google Maps ou sur la fiche). Laisser vide pour le masquer.",
                 "email": "Adresse email de contact",
                 "emailPlaceholder": "contact{'@'}exemple.fr",
                 "emailHint": "Affichée sur l'ensemble du site (footer, etc.). Laisser vide pour la masquer."
@@ -347,7 +351,7 @@
             "what": {
                 "title": "Qu'est-ce que le permis de louer ?",
                 "law": "Instauré par la loi ALUR, il permet aux communes de contrôler les logements avant leur mise en location.",
-                "visit": "Une visite technique de la mairie ou de l'organisme désigné permet de vérifier que l'habitation respecte les critères de sécurité, salubrité et habitabilité."
+                "visit": "Une visite technique de l'organisme désigné permet de vérifier que l'habitation respecte les critères de sécurité, salubrité et habitabilité."
             },
             "checklist": {
                 "title": "Les points que nous vérifions et remettons aux normes",
@@ -366,11 +370,12 @@
             "commitment": {
                 "title": "Notre engagement bailleurs",
                 "items": {
-                    "audit": "Audit sur site avec photos et mesures",
+                    "audit": "Analyse sur site avec photos et mesures",
                     "quote": "Devis détaillé sous 48h après visite",
                     "documents": "Pièces obligatoires",
                     "diagnostics": "Diagnostics",
-                    "report": "Compte-rendu de la 1re visite si permis de louer refusé"
+                    "report": "Si permis de louer refusé, possibilité d'intervenir avant la contre-visite",
+                    "followUp": "Suivi jusqu'à l'obtention du permis de louer"
                 }
             },
             "cta": {
@@ -382,7 +387,7 @@
         "serviceArea": {
             "title": "Zone d'intervention",
             "map": {
-                "label": "Carte de la zone d'intervention : triangle entre Calais, Saint-Omer et Berck, autour du siège de Samer",
+                "label": "Carte de la zone d'intervention : zone entre Calais, Saint-Omer, Berck, le cap d'Alprech, Boulogne-sur-Mer et le cap Gris-Nez, autour du siège de Samer",
                 "headquarters": "Samer (siège)"
             },
             "checker": {
@@ -397,7 +402,6 @@
             },
             "outside": {
                 "title": "Si votre commune n'est pas dans cette zone, contactez-nous quand même pour vérification",
-                "description": "N'hésitez pas à nous contacter.",
                 "button": "Nous contacter"
             }
         },
@@ -425,10 +429,6 @@
                     "label": "Siège",
                     "value": "Samer"
                 }
-            },
-            "approach": {
-                "titleLine1": "L'œil de l'investisseur,",
-                "titleLine2": "la main de l'artisan"
             },
             "values": {
                 "precision": {
@@ -500,32 +500,36 @@
             },
             "rentalPermit": {
                 "title": "Permis de louer",
-                "description": "Expertise reconnue auprès des prescripteurs"
+                "description": "Expertise reconnue auprès des acteurs locaux"
             }
         },
         "expertise": {
             "title": "Une rénovation intérieure complète avec un seul interlocuteur",
-            "subtitle": "Des pôles d'expertise complémentaires pour prendre en charge la totalité du chantier, sans multiplier les intervenants",
+            "subtitle": "Des pôles d'expertise complémentaires pour prendre en charge la totalité de votre chantier, sans multiplier les intervenants",
             "extra": {
                 "label": "Expertise complémentaire",
                 "title": "Accessibilité PMR & rénovation complète",
-                "description": "Transformation d'une salle de bain avec remplacement d'une baignoire par une douche, garde-corps, adaptation des surfaces et des portes. Rénovation intégrale de votre intérieur pour améliorer votre accessibilité."
+                "description": "Rénovation intégrale de votre intérieur pour améliorer votre accessibilité. Adaptation des surfaces et des portes, pose de garde-corps, transformation de salle de bain, etc."
             }
         },
         "eyebrow": "Rénovation intérieure - Pas-de-Calais",
+        "approach": {
+            "titleLine1": "L'œil de l'investisseur,",
+            "titleLine2": "la main de l'artisan"
+        },
         "rentalPermit": {
             "label": "Notre spécialité",
             "title": "Permis de louer : mettez votre logement en conformité sereinement",
-            "subtitle": "Les secteurs de Boulogne-sur-Mer et de Calais imposent un contrôle strict avant mise en location. Nous connaissons parfaitement les exigences : électricité, sécurité, garde-corps, surfaces réglementaires, ventilation, isolation, etc. Nous accompagnons les propriétaires bailleurs de l'état des lieux techniques à la remise en conformité.",
+            "subtitle": "Dans les grandes villes comme Boulogne-sur-Mer et Calais, un contrôle strict est imposé avant toute mise en location. Nous connaissons parfaitement les exigences : électricité, sécurité, garde-corps, surfaces réglementaires, ventilation, isolation, etc. Nous accompagnons les propriétaires bailleurs du constat à la remise en conformité.",
             "steps": {
-                "diagnosis": "Diagnostic complet sur site",
+                "diagnosis": "Analyse complète sur site",
                 "quote": "Chiffrage détaillé sous 48h après visite",
                 "works": "Prise en charge globale des travaux",
-                "contact": "Interlocuteur unique jusqu'à la remise des clés"
+                "contact": "Interlocuteur unique tout au long du chantier"
             }
         },
         "process": {
-            "title": "Quatre étapes claires, du premier appel à la remise des clés.",
+            "title": "Quatre étapes claires, du premier appel au rendu du chantier.",
             "steps": {
                 "contact": {
                     "title": "Contact",

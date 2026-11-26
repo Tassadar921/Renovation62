@@ -53,23 +53,26 @@
         "passwordReset": {
             "subject": "Réinitialisation de votre mot de passe",
             "greeting": "Bonjour {username},",
-            "body1": "Vous avez demandé la réinitialisation de votre mot de passe sur consilium.fr.",
+            "body1": "Vous avez demandé la réinitialisation de votre mot de passe pour l'administration du site.",
             "body2": "Cliquez sur le bouton ci-dessous pour choisir un nouveau mot de passe. Ce lien est valable 1 heure.",
             "cta": "Réinitialiser mon mot de passe",
             "ignore": "Si vous n'êtes pas à l'origine de cette demande, ignorez simplement cet email.",
-            "footer": "Cet email a été envoyé automatiquement par Solutions de Travaux et de Bricolage (consilium.fr). Merci de ne pas y répondre directement."
+            "title": "Réinitialisation du mot de passe"
         },
         "contactRequest": {
             "subject": "Nouvelle demande de contact : {name}",
-            "intro": "Une nouvelle demande a été envoyée depuis le formulaire de contact du site.",
+            "intro": "Une nouvelle demande vient d'être envoyée depuis le formulaire de contact du site. Elle est aussi disponible dans l'administration.",
             "name": "Nom et prénom",
             "phone": "Téléphone",
             "email": "Email",
             "postalCode": "Code postal",
             "projectType": "Type de projet",
             "cta": "Voir les demandes",
-            "footer": "Répondez directement à cet email pour écrire au demandeur."
-        }
+            "label": "Formulaire de contact",
+            "title": "Nouvelle demande de {name}",
+            "replyHint": "Répondez directement à cet email pour écrire au demandeur."
+        },
+        "footer": "Cet email a été envoyé automatiquement par le site Solutions de Travaux et de Bricolage."
     },
     "passwordReset": {
         "invalidToken": "Ce lien de réinitialisation est invalide ou a expiré.",

@@ -91,7 +91,7 @@ watch(
                         <div class="flex items-center px-5">
                             <SidebarTrigger :size="32" class="p-4" />
                             <Link route="home">
-                                <img :src="'/logo.svg'" alt="Logo" class="size-12" />
+                                <img :src="'/logo.svg'" alt="Logo" class="size-12 rounded-full" />
                             </Link>
                         </div>
 

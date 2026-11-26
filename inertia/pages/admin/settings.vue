@@ -14,7 +14,7 @@ const { t } = useI18n();
 const { pageTitle } = useAdminLayout();
 
 const props = defineProps<{
-    settings: { phone: string | null; email: string | null; facebook: string | null };
+    settings: { phone: string | null; email: string | null; facebook: string | null; google: string | null };
 }>();
 
 pageTitle.value = t('admin.settings.title');
@@ -23,6 +23,7 @@ const form = useForm({
     phone: props.settings.phone ?? '',
     email: props.settings.email ?? '',
     facebook: props.settings.facebook ?? '',
+    google: props.settings.google ?? '',
 });
 
 function submit() {
@@ -58,6 +59,13 @@ function submit() {
                 <Input id="facebook" v-model="form.facebook" type="url" :max="255" :placeholder="t('admin.settings.fields.facebookPlaceholder')" autocomplete="off" />
                 <p v-if="form.errors.facebook" class="text-xs text-destructive">{{ form.errors.facebook }}</p>
                 <p class="text-xs text-muted-foreground">{{ t('admin.settings.fields.facebookHint') }}</p>
+            </div>
+
+            <div class="space-y-1">
+                <Label for="google">{{ t('admin.settings.fields.google') }}</Label>
+                <Input id="google" v-model="form.google" type="url" :max="255" :placeholder="t('admin.settings.fields.googlePlaceholder')" autocomplete="off" />
+                <p v-if="form.errors.google" class="text-xs text-destructive">{{ form.errors.google }}</p>
+                <p class="text-xs text-muted-foreground">{{ t('admin.settings.fields.googleHint') }}</p>
             </div>
         </div>
     </form>

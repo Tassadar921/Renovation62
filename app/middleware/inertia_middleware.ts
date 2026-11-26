@@ -37,7 +37,7 @@ export default class InertiaMiddleware extends BaseInertiaMiddleware {
                 success: session?.flashMessages.get('success'),
             }),
             user: ctx.inertia.always(auth?.user ? new UserTransformer(auth.user).toObject() : undefined),
-            settings: ctx.inertia.always(await this.settingRepository.getAll().catch(() => ({ phone: null, email: null, facebook: null }))),
+            settings: ctx.inertia.always(await this.settingRepository.getAll().catch(() => ({ phone: null, email: null, facebook: null, google: null }))),
         };
     }
 

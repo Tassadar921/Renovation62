@@ -14,24 +14,24 @@
     --gray-10: oklch(26.9% 0 0);
     --gray-12: oklch(14.5% 0 0);
     --radius: 0.625rem;
-    --background: oklch(0.99 0.003 250);
+    --background: oklch(0.99 0.006 250);
     --foreground: oklch(0.21 0.035 258);
     --card: oklch(1 0 0);
     --card-foreground: oklch(0.21 0.035 258);
     --popover: oklch(1 0 0);
     --popover-foreground: oklch(0.21 0.035 258);
-    --primary: oklch(0.47 0.15 258); /* bleu #1a57ad */
+    --primary: oklch(0.48 0.19 260); /* bleu #1656c4 */
     --primary-foreground: oklch(0.985 0.005 250);
-    --secondary: oklch(0.72 0.17 52); /* orange #f58028 */
+    --secondary: oklch(0.72 0.19 48); /* orange #fb7a1e */
     --secondary-foreground: oklch(0.21 0.035 258);
-    --muted: oklch(0.965 0.008 250);
-    --muted-foreground: oklch(0.52 0.03 258);
-    --accent: oklch(0.955 0.02 250);
+    --muted: oklch(0.955 0.02 250);
+    --muted-foreground: oklch(0.5 0.04 258);
+    --accent: oklch(0.94 0.035 250);
     --accent-foreground: oklch(0.3 0.08 258);
     --destructive: oklch(0.577 0.245 27.325);
-    --border: oklch(0.92 0.012 250);
-    --input: oklch(0.92 0.012 250);
-    --ring: oklch(0.47 0.15 258);
+    --border: oklch(0.9 0.02 250);
+    --input: oklch(0.9 0.02 250);
+    --ring: oklch(0.48 0.19 260);
     --chart-1: oklch(0.47 0.15 258);
     --chart-2: oklch(0.72 0.17 52);
     --chart-3: oklch(0.6 0.118 184.704);
@@ -114,9 +114,9 @@
     --card-foreground: oklch(0.96 0.008 250);
     --popover: oklch(0.22 0.035 258);
     --popover-foreground: oklch(0.96 0.008 250);
-    --primary: oklch(0.7 0.14 250); /* bleu #53a3f2 */
+    --primary: oklch(0.7 0.16 250); /* bleu #4aa2ff */
     --primary-foreground: oklch(0.17 0.03 258);
-    --secondary: oklch(0.76 0.16 58); /* orange #fb9437 */
+    --secondary: oklch(0.76 0.18 55); /* orange #ff8f2e */
     --secondary-foreground: oklch(0.17 0.03 258);
     --muted: oklch(0.26 0.035 258);
     --muted-foreground: oklch(0.72 0.03 255);
@@ -157,6 +157,20 @@
 }
 .font-sans {
     font-family: 'DM Sans', system-ui, sans-serif;
+}
+
+/* Signature gradients of the brand (blue -> deeper blue, orange -> warmer orange) */
+@utility bg-brand {
+    background-image: linear-gradient(135deg, oklch(0.45 0.19 262) 0%, oklch(0.36 0.16 266) 100%);
+}
+@utility bg-brand-warm {
+    background-image: linear-gradient(135deg, oklch(0.76 0.18 60) 0%, oklch(0.66 0.21 40) 100%);
+}
+@utility text-brand-gradient {
+    background-image: linear-gradient(120deg, var(--primary) 0%, oklch(0.55 0.2 275) 55%, var(--secondary) 100%);
+    background-clip: text;
+    -webkit-background-clip: text;
+    color: transparent;
 }
 
 button:hover {
