@@ -9,12 +9,12 @@ export default class extends BaseSeeder {
             {
                 slug: 'home',
                 title: 'Votre logement remis à neuf en respectant les normes les plus récentes',
-                description: 'Plâtrerie, électricité, peinture, sols. Nous accompagnons les propriétaires et les bailleurs dans toute rénovation intérieure, permis de louer compris',
+                description: 'Plâtrerie, électricité, peinture, sols. Nous accompagnons les propriétaires et les bailleurs dans toute rénovation intérieure, permis de louer compris.',
             },
             {
                 slug: 'services',
                 title: 'Une expertise complète pour la rénovation intérieure',
-                description: "Nous prenons en charge l'ensemble des corps d'état de la rénovation de votre bien. Un seul interlocuteur, un chantier coordonné, un rendu propre",
+                description: "Nous prenons en charge l'ensemble des corps d'état de la rénovation de votre bien. Un seul interlocuteur, un chantier coordonné, un rendu propre.",
             },
             {
                 slug: 'rental-permit',

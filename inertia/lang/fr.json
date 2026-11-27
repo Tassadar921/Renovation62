@@ -24,7 +24,7 @@
         },
         "footer": {
             "legal": "Mentions légales",
-            "tagline": "Artisan de proximité spécialisé en rénovation intérieure et mise aux normes des logements locatifs",
+            "tagline": "Artisan de proximité spécialisé en rénovation intérieure et mise aux normes des logements locatifs.",
             "facebook": "Suivez-nous sur Facebook",
             "google": "Retrouvez-nous sur Google",
             "copyright": "Solutions de Bricolage",
@@ -37,7 +37,7 @@
     "auth": {
         "login": {
             "title": "Connexion",
-            "subtitle": "Entrez vos identifiants pour accéder à l'administration",
+            "subtitle": "Entrez vos identifiants pour accéder à l'administration.",
             "email": "Email",
             "password": "Mot de passe",
             "submit": "Se connecter",
@@ -45,7 +45,7 @@
         },
         "forgotPassword": {
             "title": "Mot de passe oublié",
-            "subtitle": "Renseignez votre adresse email pour recevoir un lien de réinitialisation",
+            "subtitle": "Renseignez votre adresse email pour recevoir un lien de réinitialisation.",
             "email": "Email",
             "submit": "Envoyer le lien",
             "backToLogin": "Retour à la connexion"
@@ -55,7 +55,7 @@
         "title": "Nouveau mot de passe",
         "password": "Mot de passe",
         "confirmation": "Confirmer le mot de passe",
-        "mismatch": "Les mots de passe ne correspondent pas",
+        "mismatch": "Les mots de passe ne correspondent pas.",
         "submit": "Enregistrer le nouveau mot de passe",
         "rules": {
             "length": "8 caractères minimum",
@@ -324,7 +324,7 @@
             "label": "Prestations",
             "waste": {
                 "title": "Évacuation et valorisation des déchets",
-                "description": "Chantier rendu propre"
+                "description": "Chantier rendu propre."
             },
             "accessibility": {
                 "title": "Adapter votre logement aux personnes à mobilité réduite pour un quotidien confortable",
@@ -480,7 +480,7 @@
         "badge": {
             "label": "Réactivité",
             "value": "48h après visite",
-            "detail": "pour recevoir votre devis détaillé"
+            "detail": "pour recevoir votre devis détaillé."
         },
         "cta": "Voir les prestations",
         "sector": "Secteur 62 Littoral",
@@ -488,24 +488,24 @@
         "highlights": {
             "quote": {
                 "title": "Devis 48h après visite",
-                "description": "Chiffrage clair, précis et détaillé"
+                "description": "Chiffrage clair, précis et détaillé."
             },
             "visit": {
                 "title": "Visite systématique",
-                "description": "Un technicien se déplace pour échanger avec vous sur votre projet (prise de cotes, photos, etc.)"
+                "description": "Un technicien se déplace pour échanger avec vous sur votre projet (prise de cotes, photos, etc.)."
             },
             "projects": {
                 "title": "Petits & gros chantiers",
-                "description": "Équipe réactive & performante"
+                "description": "Équipe réactive & performante."
             },
             "rentalPermit": {
                 "title": "Permis de louer",
-                "description": "Expertise reconnue auprès des acteurs locaux"
+                "description": "Expertise reconnue auprès des acteurs locaux."
             }
         },
         "expertise": {
             "title": "Une rénovation intérieure complète avec un seul interlocuteur",
-            "subtitle": "Des pôles d'expertise complémentaires pour prendre en charge la totalité de votre chantier, sans multiplier les intervenants",
+            "subtitle": "Des pôles d'expertise complémentaires pour prendre en charge la totalité de votre chantier, sans multiplier les intervenants.",
             "extra": {
                 "label": "Expertise complémentaire",
                 "title": "Accessibilité PMR & rénovation complète",
@@ -533,26 +533,26 @@
             "steps": {
                 "contact": {
                     "title": "Contact",
-                    "description": "Vous décrivez votre projet par téléphone ou via le formulaire"
+                    "description": "Vous décrivez votre projet par téléphone ou via le formulaire."
                 },
                 "visit": {
                     "title": "Visite technique",
-                    "description": "Un technicien se déplace, s'entretient avec vous, prend les cotes et les photos"
+                    "description": "Un technicien se déplace, s'entretient avec vous, prend les cotes et les photos."
                 },
                 "quote": {
                     "title": "Devis sous 48h",
-                    "description": "Chiffrage détaillé, transparent, sans surprise"
+                    "description": "Chiffrage détaillé, transparent, sans surprise."
                 },
                 "works": {
                     "title": "Réalisation",
-                    "description": "Nous prenons en charge les travaux et vous tenons informé"
+                    "description": "Nous prenons en charge les travaux et vous tenons informé."
                 }
             }
         },
         "serviceArea": {
             "label": "Zone d'intervention",
             "title": "Littoral de la Côte d'Opale",
-            "subtitle": "De Saint-Omer à Boulogne-sur-Mer",
+            "subtitle": "De Saint-Omer à Boulogne-sur-Mer.",
             "cta": "Voir la carte détaillée"
         }
     },
